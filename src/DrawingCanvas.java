@@ -59,10 +59,6 @@ public class DrawingCanvas extends JPanel {
                 super.mouseWheelMoved(e);
             }
 
-            @Override
-            public void mouseDragged(MouseEvent e) {
-                handleMouseDragged(e);
-            }
         });
 
         addMouseMotionListener(new MouseMotionAdapter() {
@@ -79,6 +75,9 @@ public class DrawingCanvas extends JPanel {
     }
 
     private void handleMousePressed(MouseEvent e) {
+
+        System.out.println("mouse pressed at -> " + e.getX() + ", " + e.getY());
+
         previousX = e.getX();
         previousY = e.getY();
 
@@ -94,6 +93,8 @@ public class DrawingCanvas extends JPanel {
     private void handleMouseDragged(MouseEvent e) {
 
         if (!drawing) {return; }
+
+        System.out.println("mouse dragged");
 
         int x = e.getX();
         int y = e.getY();
